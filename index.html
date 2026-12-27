@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AJAY WEDS MONIKA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6d0f24;--d:#45061a;--g:#d9ae4e;--b:#f7d6d5;--c:#fff6ec;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--d);color-scheme:light}
+*{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--b);color:var(--d);font:500 19px/1.45 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-weight:700;line-height:1.15}
+h2{font-size:32px;margin-bottom:20px}
+section{padding:56px 20px;max-width:480px;margin:auto;position:relative}
+.dark{max-width:none;background:var(--m);color:var(--c)}
+.dark h2{color:var(--g)}
+.hi{font-family:'Tiro Devanagari Hindi',serif}
+button,.btn{font:700 18px 'Cormorant Garamond',serif;background:var(--g);color:var(--d);border:0;border-radius:30px;padding:11px 22px;margin:6px;cursor:pointer;text-decoration:none;display:inline-block}
+#cover{position:fixed;inset:0;z-index:20;background:radial-gradient(#7d1730,#2c0310);display:grid;place-content:center;perspective:1300px;transition:opacity .6s .9s,visibility 0s 1.5s}
+#cover.open{opacity:0;visibility:hidden}
+#book{width:min(78vw,300px);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;cursor:pointer}
+#pages,#lid{position:absolute;inset:0;border-radius:4px 14px 14px 4px}
+#pages{background:var(--c);box-shadow:8px 10px 30px #0008;display:grid;place-content:center;font-size:30px;color:var(--m)}
+#lid{margin:0;width:100%;background:var(--m);border:3px double var(--g);outline:6px solid var(--m);color:var(--g);transform-origin:left;transition:transform 1.3s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:34px}
+.open #lid{transform:rotateY(-145deg)}
+#lid svg{width:110px}
+#cover p{color:var(--b);margin-top:28px}
+.garland{display:flex;justify-content:center;height:60px;overflow:hidden}
+.garland i{flex:0 0 26px;height:26px;border-radius:50%;background:radial-gradient(#ffd23f 20%,#f08a00 75%);box-shadow:0 18px 0 -3px #f4a51c,0 32px 0 -7px #3f7d3a;transform:translateY(calc(var(--y)*1px))}
+.flower{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--g) 0 12px,transparent 13px),repeating-conic-gradient(#e78f9f 0 30deg,#f2b4bd 30deg 45deg);opacity:.55;-webkit-mask:radial-gradient(#000 62%,transparent 71%)}
+.arch{border:3px double var(--g);border-radius:220px 220px 16px 16px;background:var(--c);padding:84px 18px 36px;box-shadow:0 14px 34px #6d0f2430}
+.arch h1{font-size:54px;color:var(--m)}
+.arch small{display:block;font-size:17px;margin-bottom:8px}
+.rod{height:18px;border-radius:9px;background:linear-gradient(#f6d98a,#9c7422);position:relative;z-index:1}
+#paper{height:0;overflow:hidden;background:var(--c);color:var(--d);margin:0 14px;border-inline:5px solid var(--g);transition:height .5s}
+#paper div{padding:26px 10px;font-size:22px}
+#paper b{display:block;font-size:34px;color:var(--m)}
+#tassel{touch-action:none;background:none;color:var(--g);margin:0;display:block;width:100%;cursor:grab}
+#tassel span{display:block;width:3px;height:36px;margin:auto;background:var(--g)}
+#tassel em{display:block;width:30px;height:44px;margin:0 auto 8px;border-radius:15px 15px 3px 3px;background:repeating-linear-gradient(90deg,#f6d98a 0 3px,#b98a2c 3px 6px)}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+#count div{background:var(--m);color:var(--c);border:2px solid var(--g);border-radius:40px 40px 8px 8px;padding:18px 0 10px;font-size:15px}
+#count b{display:block;font-size:30px;color:var(--g);font-variant-numeric:tabular-nums}
+#cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 10% 14px}
+.card{flex:0 0 100%;max-width:360px;scroll-snap-align:center;background:var(--c);color:var(--d);border-radius:180px 180px 14px 14px;border:3px double var(--g);padding:40px 16px 24px}
+.card .art{font-size:70px}
+.card h3{font-size:30px;color:var(--m)}
+.map{height:200px;border:3px solid var(--g);border-radius:14px;background:linear-gradient(35deg,transparent 46%,#fff 47% 53%,transparent 54%),repeating-linear-gradient(0deg,transparent 0 46px,#fff 46px 52px),repeating-linear-gradient(90deg,#f1dfc8 0 62px,#fff 62px 68px);display:grid;place-content:center;font-size:54px;margin-bottom:18px}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0 70% 0;background:#ef8fa0;pointer-events:none;z-index:10;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}*{transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div id="cover">
+<div id="book" role="button" tabindex="0" aria-label="Open the invitation">
+<div id="pages" class="hi">॥ श्री गणेशाय नमः ॥</div>
+<div id="lid" class="hi">
+<svg viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-label="Ganesh"><path d="M36 22L40 8l10 7 10-7 4 14zM34 30c8-9 24-9 32 0M34 32C10 20 2 50 14 62c7 7 17 5 22-2M66 32c24-12 32 18 20 30-7 7-17 5-22-2M36 32c-3 14 1 24 9 30-3 14-8 24 3 32 10 6 22-2 17-11-3-5-10-3-9 2M55 62c9-6 13-16 9-30M41 61c-4 6-8 8-12 7M50 25v12"/><circle cx="42" cy="44" r="1.5"/><circle cx="58" cy="44" r="1.5"/></svg>
+<span>शुभ विवाह</span></div>
+</div>
+<p>Tap the book to open</p>
+</div>
+<div class="garland" aria-hidden="true"></div>
+
+<section>
+<div class="flower" style="left:-30px;top:20px"></div><div class="flower" style="right:-30px;bottom:20px"></div>
+<div class="arch">
+<h2 class="hi">॥ शुभ विवाह ॥</h2>
+<h1>AJAY</h1><small>son of Shri Jagdish Prasad Meena<br>&amp; Smt. Sita Devi Meena</small>
+<h2>WEDS</h2>
+<h1>MONIKA</h1><small>daughter of Mr. Vinod Kumar<br>&amp; Mrs. Kalawati</small>
+<p>request the pleasure of your company at their wedding</p>
+</div>
+</section>
+
+<section class="dark">
+<h2>Save the date</h2>
+<div style="max-width:380px;margin:auto">
+<div class="rod"></div>
+<div id="paper"><div><b>Monday<br>25 January 2027</b>Baraat &amp; Pheras, 7:00 pm<br>Bandhan Paradise, Jaipur</div></div>
+<div class="rod"></div>
+<button id="tassel" aria-expanded="false"><span></span><em></em>Pull to Reveal</button>
+</div>
+</section>
+
+<section>
+<h2>Counting down to the pheras</h2>
+<div id="count"></div>
+<a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ajay%20weds%20Monika&amp;dates=20270125T133000Z/20270125T183000Z&amp;location=Bandhan%20Paradise%2C%20Mahadev%20Nagar%2C%20Jaipur">Add to calendar</a>
+</section>
+
+<section class="dark">
+<h2>Wedding Festivities</h2>
+<div id="cards"></div>
+<p>Swipe to see all functions</p>
+</section>
+
+<section>
+<h2>How to Reach</h2>
+<div class="map" aria-hidden="true">📍</div>
+<h3>Bandhan Paradise</h3>
+<p id="addr">Bandhan Paradise, Mahadev Nagar, Niwaru Road, Ashok Nagar, Jhotwara, Jaipur</p>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/bugWmb9AosU5mQa28">Get Directions</a>
+<button id="copy">Copy address</button>
+<h2 style="margin-top:44px">With love</h2>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+$('.garland').innerHTML=Array.from({length:40},(_,i)=>`<i style="--y:${Math.round(Math.sin(i/1.6)*5)}"></i>`).join('');
+for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;document.body.append(p)}
+
+const F=[['🪔','Lagan &amp; Tika','Thu, 21 January','1:00 pm',['#d9ae4e','#6d0f24']],
+['🍽️','Dinner','Thu, 21 January','6:00 pm',['#1f3a6e','#d9ae4e']],
+['🌼','Haldi','Sun, 24 January','12:00 pm',['#ffd23f','#fff6ec']],
+['🌿','Mehendi','Sun, 24 January','1:00 pm',['#3f7d3a','#a8c66c']],
+['🎶','Sangeet','Sun, 24 January','3:00 pm',['#5b2a86','#e75480']],
+['🐎','Baraat &amp; Pheras','Mon, 25 January','7:00 pm',['#6d0f24','#f7d6d5','#d9ae4e'],'Bandhan Paradise, Jaipur']];
+$('#cards').innerHTML=F.map(([a,n,d,t,c,v])=>`<article class="card"><div class="art">${a}</div><h3>${n}</h3><p>${d}, ${t}<br>${v||'Shivam Marriage Garden, Sawai Madhopur'}</p></article>`).join('');
+
+function tick(){let s=Math.max(0,Math.floor((new Date('2027-01-25T19:00:00+05:30')-Date.now())/1000));
+$('#count').innerHTML=[['days',s/86400],['hours',s/3600%24],['minutes',s/60%60],['seconds',s%60]].map(([l,v])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('')}
+tick();setInterval(tick,1000);
+
+const paper=$('#paper'),tassel=$('#tassel');let y0=null,h0=0,moved=false;
+const full=()=>paper.firstElementChild.offsetHeight;
+const set=h=>{paper.style.height=h+'px';tassel.setAttribute('aria-expanded',h>0)};
+tassel.onpointerdown=e=>{y0=e.clientY;h0=paper.offsetHeight;moved=false;paper.style.transition='none';tassel.setPointerCapture(e.pointerId)};
+tassel.onpointermove=e=>{if(y0===null)return;const d=e.clientY-y0;if(Math.abs(d)>5)moved=true;set(Math.max(0,Math.min(full(),h0+d*1.6)))};
+tassel.onpointerup=tassel.onpointercancel=()=>{y0=null;paper.style.transition='';if(moved)set(paper.offsetHeight>full()*.35?full():0)};
+tassel.onclick=()=>{if(!moved)set(paper.offsetHeight?0:full());moved=false};
+
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#addr').textContent);e.target.textContent='Address copied'}catch(_){getSelection().selectAllChildren($('#addr'));e.target.textContent=document.execCommand('copy')?'Address copied':'Press and hold the address to copy'}};
+
+function open(){$('#cover').classList.add('open');document.body.classList.remove('locked')}
+$('#book').onclick=open;
+$('#book').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+</script>
+</body>
+</html>
